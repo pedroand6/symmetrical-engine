@@ -521,10 +521,24 @@ int main(void){
     int nthreads;
     scanf(" %d", &nthreads);
 
-    // Initialize camera at a height of 1.5 above the floor, looking straight ahead so the horizon splits the image
+    printf("Insira a posição da câmera");
+    fflush(stdout);
+    float pos[3];
+    for(int i = 0; i < 3; i++){
+        scanf(" %f", &pos[i]);
+    }
+
+    printf("Insira a direção da câmera");
+    fflush(stdout);
+    float dir[3];
+    for(int i = 0; i < 3; i++){
+        scanf(" %f", &dir[i]);
+    }
+
+    // Initialize camera where the user inserted
     struct Vector camera = {
-        .position = {0.0f, 0.3f, 0.0f},
-        .direction = {0.0f, 0.0f, 1.0f}
+        .position = {pos[0], pos[1], pos[2]},
+        .direction = {dir[0], dir[1], dir[2]}
     };
 
     // Camera vectors orientation
