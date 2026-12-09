@@ -601,18 +601,13 @@ int main(void){
         float *lum = malloc((size_t)SAMPLES * sizeof(float)); // brightness of each sample
         float *sorted = malloc((size_t)SAMPLES * sizeof(float)); // median brightness of this pixels samples
 
-        // Paralellize in "tiles" of 8x8 pixels
-        #pragma omp for schedule(dynamic, 4)
+        // Paralellize in "tiles" of 16x16 pixels
+        #pragma omp for schedule(dynamic, 1)
         for (int tile = 0; tile < total_tiles; ++tile) {
             int ty = (tile / tiles_x) * TILE;
             int tx = (tile % tiles_x) * TILE;
             int j_end = (ty + TILE < HEIGHT) ? ty + TILE : HEIGHT;
             int i_end = (tx + TILE < WIDTH) ? tx + TILE : WIDTH;
-
-            // Use this separate tile image to avoid false sharing
-            int height_tile = j_end-ty;
-            int width_tile = i_end-tx;
-            float tile_img[height_tile*width_tile*3];
 
             for (int j = ty; j < j_end; ++j) {
                 for (int i = tx; i < i_end; ++i) {
