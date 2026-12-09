@@ -5,7 +5,6 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
 #include <ctype.h>
 #include "vector/vector.h"
 
@@ -588,7 +587,7 @@ int main(void){
     float light_dir[3];
     vector_normalize(light, 3, light_dir);
 
-    uint base_seed = (unsigned int)time(NULL) ^ 19937;
+    uint base_seed = (unsigned int)12345 ^ 19937;
 
     const int tiles_x = (WIDTH  + TILE - 1) / TILE;
     const int tiles_y = (HEIGHT + TILE - 1) / TILE;
